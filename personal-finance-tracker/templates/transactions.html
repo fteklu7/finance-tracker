@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+{% block content %}
+  <h1>Transactions</h1>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Add transaction</h2>
+      <form method="post" action="{{ url_for('transactions_add') }}" class="form">
+        <label>Amount (negative = expense)</label>
+        <input name="amount" placeholder="-24.99" required />
+        <label>Category</label>
+        <input name="category" placeholder="Food" required />
+        <label>Date (YYYY-MM-DD)</label>
+        <input name="date" placeholder="2025-12-23" />
+        <label>Note (optional)</label>
+        <input name="note" placeholder="Chipotle" />
+        <button class="btn" type="submit">Add</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Your transactions</h2>
+      {% if rows %}
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Category</th>
+              <th>Amount</th>
+              <th>Note</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in rows %}
+              <tr>
+                <td>{{ r["date"] }}</td>
+                <td>{{ r["category"] }}</td>
+                <td class="{{ 'pos' if r['amount'] > 0 else 'neg' }}">{{ "%.2f"|format(r["amount"]) }}</td>
+                <td>{{ r["note"] }}</td>
+                <td>
+                  <form method="post" action="{{ url_for('transactions_delete', tx_id=r['id']) }}">
+                    <button class="btn danger" type="submit">Delete</button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p class="muted">No transactions yet — add one to get started.</p>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

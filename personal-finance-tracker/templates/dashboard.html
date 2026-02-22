@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+{% block content %}
+  <h1>Dashboard</h1>
+  <p class="muted">Welcome, <strong>{{ username }}</strong>. Add transactions to see charts update.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Spending by Category</h2>
+      <canvas id="categoryChart" height="120"></canvas>
+    </div>
+
+    <div class="card">
+      <h2>Monthly Net Trend</h2>
+      <canvas id="monthlyChart" height="120"></canvas>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <h2>Budget Alerts</h2>
+      <div class="row">
+        <label class="muted">Month:</label>
+        <input id="alertMonth" type="month" />
+        <button class="btn" onclick="loadBudgetAlerts()">Check</button>
+      </div>
+    </div>
+    <div id="alerts" class="alerts"></div>
+  </div>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      loadCharts();
+      const m = new Date();
+      document.getElementById("alertMonth").value = `${m.getFullYear()}-${String(m.getMonth()+1).padStart(2,'0')}`;
+      loadBudgetAlerts();
+    });
+  </script>
+{% endblock %}
